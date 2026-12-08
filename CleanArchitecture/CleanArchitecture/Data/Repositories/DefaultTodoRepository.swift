@@ -7,6 +7,15 @@
 
 import Foundation
 
-struct DefaultTodoRepository {
+struct DefaultTodoRepository: TodoRepository {
+    private let service: TodoService
     
+    init(service: TodoService) {
+        self.service = service
+    }
+    
+    func fetchTodos(isCompleted: Bool) async throws -> [TodoItem] {
+        let todos = try await service.fetchTodos(isCompleted: isCompleted)
+        return todos.map { $0.toEntity() }
+    }
 }
