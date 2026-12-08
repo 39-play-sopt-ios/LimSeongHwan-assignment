@@ -18,4 +18,8 @@ struct DefaultTodoRepository: TodoRepository {
         let todos = try await service.fetchTodos(isCompleted: isCompleted)
         return todos.map { $0.toEntity() }
     }
+    
+    func updateCompletion(of todo: TodoItem) async throws {
+        try await service.updateStatus(todoId: todo.id, status: todo.isCompleted ? .done : .todo)
+    }
 }
