@@ -8,5 +8,5 @@
 import Foundation
 
 protocol TodoRepository {
-    
+    func fetchTodos(isCompleted: Bool) async throws -> [TodoItem]
 }

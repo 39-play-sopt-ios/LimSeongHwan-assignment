@@ -7,6 +7,6 @@
 
 import Foundation
 
-struct DefaultTodoRepository: TodoRepository {
+struct DefaultTodoRepository {
     
 }
