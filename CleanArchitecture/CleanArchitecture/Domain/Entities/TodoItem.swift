@@ -7,6 +7,16 @@
 
 import Foundation
 
-struct TodoItem {
-    
+struct TodoItem: Identifiable {
+    let id: Int
+    let title: String
+    let dueDate: Date?
+    let priority: Priority
+    var isCompleted: Bool
+}
+
+extension TodoItem {
+    enum Priority: Comparable {
+        case low, medium, high
+    }
 }
