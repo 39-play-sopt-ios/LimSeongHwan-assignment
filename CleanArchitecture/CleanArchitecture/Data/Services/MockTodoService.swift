@@ -8,11 +8,27 @@
 import Foundation
 
 final class MockTodoService: TodoService {
+    private var savedTodos: [TodoDTO]?
+    
     func fetchTodos(isCompleted: Bool) async throws -> [TodoDTO] {
-        try await Task.sleep(for: .seconds(1))
+        return try loadTodos().filter { $0.isDone == isCompleted }
+    }
+    
+    func updateStatus(todoId: Int, status: TodoDTO.Status) async throws {
+        var todos = try loadTodos()
+        guard let index = todos.firstIndex(where: { $0.todoId == todoId }) else {
+            throw URLError(.badServerResponse)
+        }
         
-        let todos = try JSONDecoder().decode([TodoDTO].self, from: Data(Self.responseJSON.utf8))
-        return todos.filter { ($0.status == "DONE") == isCompleted }
+        todos[index].status = status.rawValue
+        savedTodos = todos
+    }
+    
+    private func loadTodos() throws -> [TodoDTO] {
+        if let savedTodos {
+            return savedTodos
+        }
+        return try JSONDecoder().decode([TodoDTO].self, from: Data(Self.responseJSON.utf8))
     }
 }
 

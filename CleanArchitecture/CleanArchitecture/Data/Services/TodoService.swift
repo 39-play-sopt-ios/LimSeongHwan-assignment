@@ -9,4 +9,5 @@ import Foundation
 
 protocol TodoService {
     func fetchTodos(isCompleted: Bool) async throws -> [TodoDTO]
+    func updateStatus(todoId: Int, status: TodoDTO.Status) async throws
 }

@@ -12,18 +12,27 @@ struct TodoDTO: Decodable {
     let content: String
     let dueDate: String?
     let priority: String
-    let status: String
+    var status: String
     let createdAt: String
 }
 
 extension TodoDTO {
+    enum Status: String {
+        case todo = "TODO"
+        case done = "DONE"
+    }
+    
+    var isDone: Bool {
+        status == Status.done.rawValue
+    }
+    
     func toEntity() -> TodoItem {
         TodoItem(
             id: todoId,
             title: content,
             dueDate: dueDate.flatMap { Self.dateFormatter.date(from: $0) },
             priority: entityPriority,
-            isCompleted: status == "DONE"
+            isCompleted: isDone
         )
     }
     
