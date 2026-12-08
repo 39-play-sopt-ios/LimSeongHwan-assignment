@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct CleanArchitectureApp: App {
+    @State private var todoListViewModel = DIContainer().makeTodoListViewModel()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TodoListView(viewModel: todoListViewModel)
         }
     }
 }
