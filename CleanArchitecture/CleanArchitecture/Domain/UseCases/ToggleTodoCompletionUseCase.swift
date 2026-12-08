@@ -8,5 +8,15 @@
 import Foundation
 
 struct ToggleTodoCompletionUseCase {
+    private let repository: TodoRepository
     
+    init(repository: TodoRepository) {
+        self.repository = repository
+    }
+    
+    func execute(_ todo: TodoItem) async throws {
+        var updatedTodo = todo
+        updatedTodo.isCompleted.toggle()
+        try await repository.updateCompletion(of: updatedTodo)
+    }
 }
