@@ -15,9 +15,14 @@ final class TodoListViewModel {
     private(set) var isLoading = false
     
     private let fetchTodosUseCase: FetchTodosUseCase
+    private let toggleTodoCompletionUseCase: ToggleTodoCompletionUseCase
     
-    init(fetchTodosUseCase: FetchTodosUseCase) {
+    init(
+        fetchTodosUseCase: FetchTodosUseCase,
+        toggleTodoCompletionUseCase: ToggleTodoCompletionUseCase
+    ) {
         self.fetchTodosUseCase = fetchTodosUseCase
+        self.toggleTodoCompletionUseCase = toggleTodoCompletionUseCase
     }
     
     func fetchTodos() async {
@@ -34,6 +39,15 @@ final class TodoListViewModel {
         }
         
         isLoading = false
+    }
+    
+    func toggleCompletion(of todo: TodoItem) async {
+        do {
+            try await toggleTodoCompletionUseCase.execute(todo)
+            todos.removeAll { $0.id == todo.id && $0.isCompleted == todo.isCompleted }
+        } catch {
+            print("완료 상태 변경 실패:", error.localizedDescription)
+        }
     }
 }
 

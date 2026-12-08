@@ -16,7 +16,9 @@ struct DIContainer {
     }
     
     func makeTodoListViewModel() -> TodoListViewModel {
-        let fetchTodosUseCase = FetchTodosUseCase(repository: todoRepository)
-        return TodoListViewModel(fetchTodosUseCase: fetchTodosUseCase)
+        TodoListViewModel(
+            fetchTodosUseCase: FetchTodosUseCase(repository: todoRepository),
+            toggleTodoCompletionUseCase: ToggleTodoCompletionUseCase(repository: todoRepository)
+        )
     }
 }

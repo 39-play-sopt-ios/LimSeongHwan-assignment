@@ -33,7 +33,11 @@ struct TodoListView: View {
     
     private var todoList: some View {
         List(viewModel.todos) { todo in
-            TodoRowView(todo: todo)
+            TodoRowView(todo: todo) {
+                Task {
+                    await viewModel.toggleCompletion(of: todo)
+                }
+            }
         }
         .listStyle(.plain)
         .overlay {
@@ -47,7 +51,10 @@ struct TodoListView: View {
 #Preview {
     let service = MockTodoService()
     let repository = DefaultTodoRepository(service: service)
-    let useCase = FetchTodosUseCase(repository: repository)
+    let viewModel = TodoListViewModel(
+        fetchTodosUseCase: FetchTodosUseCase(repository: repository),
+        toggleTodoCompletionUseCase: ToggleTodoCompletionUseCase(repository: repository)
+    )
     
-    TodoListView(viewModel: TodoListViewModel(fetchTodosUseCase: useCase))
+    TodoListView(viewModel: viewModel)
 }

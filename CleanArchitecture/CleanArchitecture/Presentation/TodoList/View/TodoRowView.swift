@@ -9,11 +9,20 @@ import SwiftUI
 
 struct TodoRowView: View {
     let todo: TodoItem
+    let onToggleTap: () -> Void
     
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: todo.isCompleted ? "checkmark.circle.fill" : "circle")
-                .foregroundStyle(todo.isCompleted ? .green : .gray)
+        HStack(spacing: 4) {
+            Button {
+                onToggleTap()
+            } label: {
+                Image(systemName: todo.isCompleted ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(todo.isCompleted ? .green : .gray)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(todo.isCompleted ? "완료 취소" : "완료")
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(todo.title)
@@ -52,8 +61,8 @@ struct TodoRowView: View {
 
 #Preview {
     VStack(spacing: 16) {
-        TodoRowView(todo: TodoItem(id: 1, title: "과제 제출하기", dueDate: .now, priority: .high, isCompleted: false))
-        TodoRowView(todo: TodoItem(id: 2, title: "장보기", dueDate: nil, priority: .low, isCompleted: true))
+        TodoRowView(todo: TodoItem(id: 1, title: "과제 제출하기", dueDate: .now, priority: .high, isCompleted: false)) {}
+        TodoRowView(todo: TodoItem(id: 2, title: "장보기", dueDate: nil, priority: .low, isCompleted: true)) {}
     }
     .padding()
 }
