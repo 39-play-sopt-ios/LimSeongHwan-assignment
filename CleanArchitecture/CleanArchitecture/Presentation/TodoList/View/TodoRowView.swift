@@ -8,11 +8,52 @@
 import SwiftUI
 
 struct TodoRowView: View {
+    let todo: TodoItem
+    
     var body: some View {
-        Text("TodoRowView")
+        HStack(spacing: 12) {
+            Image(systemName: todo.isCompleted ? "checkmark.circle.fill" : "circle")
+                .foregroundStyle(todo.isCompleted ? .green : .gray)
+            
+            VStack(alignment: .leading, spacing: 4) {
+                Text(todo.title)
+                
+                if let dueDate = todo.dueDate {
+                    Text(dueDate, format: .dateTime.month().day().locale(Locale(identifier: "ko_KR")))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            
+            Spacer()
+            
+            Text(priorityText)
+                .font(.caption)
+                .foregroundStyle(priorityColor)
+        }
+    }
+    
+    private var priorityText: String {
+        switch todo.priority {
+        case .high: "높음"
+        case .medium: "보통"
+        case .low: "낮음"
+        }
+    }
+    
+    private var priorityColor: Color {
+        switch todo.priority {
+        case .high: .red
+        case .medium: .orange
+        case .low: .gray
+        }
     }
 }
 
 #Preview {
-    TodoRowView()
+    VStack(spacing: 16) {
+        TodoRowView(todo: TodoItem(id: 1, title: "과제 제출하기", dueDate: .now, priority: .high, isCompleted: false))
+        TodoRowView(todo: TodoItem(id: 2, title: "장보기", dueDate: nil, priority: .low, isCompleted: true))
+    }
+    .padding()
 }
